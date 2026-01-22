@@ -1,0 +1,30 @@
+{
+  "doc_id": "172448470_3_pg15",
+  "fields": {
+    "dealer_name": "THE ORISSA AGRO INDUSTRIES CORPORATION LTD.",
+    "model_name": "Kubota MU 5502 4WD",
+    "horse_power": null,
+    "asset_cost": 1106506,
+    "signature": {
+      "present": true,
+      "bbox": [
+        771,
+        866,
+        929,
+        937
+      ]
+    },
+    "stamp": {
+      "present": true,
+      "bbox": [
+        767,
+        930,
+        959,
+        977
+      ]
+    }
+  },
+  "confidence": 0.83,
+  "processing_time_sec": 13.32,
+  "cost_estimate_usd": 0.0067
+}

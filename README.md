@@ -1,59 +1,17 @@
-# GenAI Invoices — IDFC FIRST Bank Quotation Extraction
+# GenAI Invoice Extraction – IDFC FIRST Bank
 
-This repository contains a Document AI pipeline to extract structured fields from semi-structured tractor quotation invoices.
+This project extracts structured information from semi-structured tractor quotation PDFs for banking automation.
 
-## 🧠 Problem
-Convert quotation PDFs into structured JSON format by automatically extracting:
-- Dealer name
-- Model name
-- Horse power
-- Asset cost
-- Signature and stamp (presence + bounding boxes)
+## Problem
+Quotation PDFs received by banks require manual verification, which is slow and error-prone.
 
-## 🚀 Solution Overview
-We follow an OCR + rule-based extraction pipeline:
+## Approach
+PDF → Image → OCR → Rule-based Extraction → Object Detection → JSON Output
 
-1. **PDF to Image Conversion**
-   - Convert document pages to image format.
+## Key Design Decisions
+- Horse power is returned as null if not explicitly mentioned in the document to avoid hallucination.
+- Signature and stamp are detected using object detection with bounding box coordinates.
+- Output includes confidence score, processing time, and cost estimate.
 
-2. **OCR Text Extraction**
-   - Use PaddleOCR for extracting text from quotation images.
-
-3. **Rule-based Field Extraction**
-   - Dealer name and model name extracted using text matching.
-   - Horse power is null if not explicitly present.
-   - Asset cost extracted using numeric pattern matching.
-
-4. **Object Detection for Signature & Stamp**
-   - Use a lightweight YOLO based model to detect signatures and stamps.
-   - Return bounding box coordinates for both.
-
-5. **JSON Output Format**
-   - Return a single JSON object with all fields and confidence scores.
-
-## 🧾 Output JSON Specification
-```json
-{
-  "doc_id": "<document_id>",
-  "fields": {
-    "dealer_name": "<string | null>",
-    "model_name": "<string | null>",
-    "horse_power": {
-      "value": null,
-      "reason": "Not present",
-      "confidence": 0.0
-    },
-    "asset_cost": <number | null>,
-    "signature": {
-      "present": <true | false>,
-      "bbox": [x1, y1, x2, y2]
-    },
-    "stamp": {
-      "present": <true | false>,
-      "bbox": [x1, y1, x2, y2]
-    }
-  },
-  "confidence": <float>,
-  "processing_time_sec": <float>,
-  "cost_estimate_usd": <float>
-}
+## Output
+See `examples/output.json` for the final structured output format.

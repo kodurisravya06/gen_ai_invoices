@@ -14,4 +14,34 @@ PDF → Image → OCR → Rule-based Extraction → Object Detection → JSON Ou
 - Output includes confidence score, processing time, and cost estimate.
 
 ## Output
-See `examples/output.json` for the final structured output format.
+See {
+  "doc_id": "172448470_3_pg15",
+  "fields": {
+    "dealer_name": "THE ORISSA AGRO INDUSTRIES CORPORATION LTD.",
+    "model_name": "Kubota MU 5502 4WD",
+    "horse_power": null,
+    "asset_cost": 1106506,
+    "signature": {
+      "present": true,
+      "bbox": [
+        771,
+        866,
+        929,
+        937
+      ]
+    },
+    "stamp": {
+      "present": true,
+      "bbox": [
+        767,
+        930,
+        959,
+        977
+      ]
+    }
+  },
+  "confidence": 0.83,
+  "processing_time_sec": 13.32,
+  "cost_estimate_usd": 0.0067
+}[test_result.json](https://github.com/user-attachments/files/24811297/test_result.json)
+`` for the final structured output format.
